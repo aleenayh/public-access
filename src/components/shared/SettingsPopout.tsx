@@ -3,7 +3,7 @@ import { usePreferences } from "../../context/PreferencesContext";
 import { Divider } from "./Divider";
 
 export function SettingsPopout() {
-	const {theme, saveTheme, saveMotionPreference, prefersReducedMotion} = usePreferences();
+	const {theme, saveTheme, saveMotionPreference, prefersReducedMotion, soundsOn, setSoundsOn} = usePreferences();
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
@@ -27,6 +27,9 @@ export function SettingsPopout() {
 
 					<label htmlFor="reduced-motion" className={`${prefersReducedMotion ? "text-theme-text-accent font-bold" : "text-theme-text-muted"}`}><input id="reduced-motion" type="checkbox" name="reduced-motion" checked={prefersReducedMotion} onChange={() => saveMotionPreference(!prefersReducedMotion)} />
 					Reduce motion (disables animations)</label>
+				
+					<label htmlFor="sounds-on" className={`${soundsOn ? "text-theme-text-accent font-bold" : "text-theme-text-muted"}`}><input id="sounds-on" type="checkbox" name="sounds-on" checked={soundsOn} onChange={() => setSoundsOn(!soundsOn)} />
+					Enable sound effects</label>
 			</div>
 		</div>
 	);

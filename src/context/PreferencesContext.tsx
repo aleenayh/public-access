@@ -6,7 +6,7 @@ import React, {
 } from "react";
 import z from "zod";
 
-type ThemeOptions = "eighties" | "light" | "analog" | "forum" | "dark";
+export type ThemeOptions = "eighties" | "light" | "analog" | "forum" | "dark";
 interface PreferencesContextValue {
 	prefersReducedMotion: boolean;
 	prefersImmediateDice: boolean;
@@ -14,6 +14,8 @@ interface PreferencesContextValue {
 	saveMotionPreference: (prefersReducedMotion: boolean) => void;
 	saveTheme: (theme: ThemeOptions) => void;
 	saveImmediateDicePreference: (prefersImmediateDice: boolean) => void;
+	soundsOn: boolean;
+	setSoundsOn: (soundOn: boolean) => void;
 }
 
 // Create context
@@ -27,14 +29,10 @@ interface PreferencesProviderProps {
 
 const savedPreferenceSchema = z
 	.object({
-		prefersReducedMotion: z.boolean(),
-		prefersImmediateDice: z.boolean(),
-		theme: z.enum(["eighties", "light", "analog", "forum", "dark"]),
-	})
-	.catch({
-		prefersReducedMotion: false,
-		prefersImmediateDice: false,
-		theme: "analog",
+		prefersReducedMotion: z.boolean().catch(false),
+		prefersImmediateDice: z.boolean().catch(false),
+		theme: z.enum(["eighties", "light", "analog", "forum", "dark"]).catch("analog"),
+		soundsOn: z.boolean().catch(true)
 	});
 
 
@@ -57,6 +55,7 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 	const [theme, setTheme] = useState<ThemeOptions>(
 		savedPreferences.theme ?? "analog",
 	);
+	const [soundsOn, setSoundsOn] = useState<boolean>(savedPreferences.soundsOn)
 
 	document.documentElement.setAttribute("data-theme", theme);
 	if (prefersReducedMotion) {
@@ -106,6 +105,8 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 		saveImmediateDicePreference,
 		theme,
 		saveTheme,
+		soundsOn, 
+		setSoundsOn
 	};
 
 	return (
