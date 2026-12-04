@@ -4,10 +4,7 @@ import {useButtonSounds, type SoundName, type WireUpOptions} from "button-sounds
 
 export function useButtonSfx(ref: RefObject<HTMLButtonElement | null>) {
     const { soundsOn, theme } = usePreferences();
-    console.log(ref)
-
     const { sfx, options } = returnButtonSfxForTheme({ theme });
-    console.log(`sfx: ${sfx}, options: ${options}, soundsOn: ${soundsOn}, theme: ${theme}`)
 
    return useButtonSounds(ref, sfx, {...options, volume: soundsOn ? 0.3 : 0});
 }

@@ -14,6 +14,7 @@ import { usePreferences } from "../context/PreferencesContext";
 import { BackgroundAnimations } from "./BackgroundAnimations";
 import { AnimatedHeader } from "./shared/AnimatedHeader";
 import { SettingsPopout } from "./shared/SettingsPopout";
+import { ButtonWithSfx } from "./shared/PrimitiveInputsWithSfx";
 
 type LandingStep =
 	| "name"
@@ -596,14 +597,13 @@ function ConfirmNameStep({
 				</p>
 				<div className="flex flex-wrap gap-2">
 					{existingPlayers.map((player) => (
-						<button
+						<ButtonWithSfx
 							key={player.id}
-							type="button"
 							onClick={() => onJoinAsExisting(player)}
 							className="px-3 py-2 rounded-lg bg-theme-bg-secondary border border-theme-border hover:border-theme-border-accent text-theme-text-primary text-sm transition-colors"
 						>
-							Join as <span className="font-bold">{player.name}</span>
-						</button>
+							<p>Join as <span className="font-bold">{player.name}</span></p>
+						</ButtonWithSfx>
 					))}
 				</div>
 			</div>

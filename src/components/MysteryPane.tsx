@@ -8,6 +8,7 @@ import { toast } from "react-hot-toast";
 import { Divider } from "./shared/Divider";
 import { useEffect, useState } from "react";
 import { Pencil } from "./svgs/Pencil";
+import { ButtonWithSfx, SubmitButtonWithSfx } from "./shared/PrimitiveInputsWithSfx";
 
 export function MysteryPane() {
 	const { gameState, user:{role} } = useGame();
@@ -104,7 +105,7 @@ export function MysteryContent({ mysteryId }: { mysteryId: string }) {
 						<Dialog.Title>Resolve the question: {resolvingQuestion?.text}</Dialog.Title>
 						<div className="flex flex-col justify-center items-center gap-6">
 						<div>This will remove the question and opportunity from the mystery view. Confirming will also clear {mystery.clues.filter((c) => c.used).length} explained Clues.</div>
-						<button type="button"  className="formButton" onClick={resolve}>Resolve Question</button></div>
+						<ButtonWithSfx className="formButton" onClick={resolve}><p>Resolve Question</p></ButtonWithSfx></div>
 					</Dialog.Content>
 				</Dialog.Portal>
 				
@@ -114,10 +115,10 @@ export function MysteryContent({ mysteryId }: { mysteryId: string }) {
 			{mystery.intro && <div>
 				{introExpanded ?
 					<div className="border border-theme-border text-left text-sm flex flex-col gap-2">{mystery.intro.map((line) => <p key={line}>{parseMarkupFromString(line)}</p>)}
-					<button type="button" onClick={()=> setIntroExpanded(false)} className="formButton mx-auto">Hide Introduction</button>
+					<ButtonWithSfx onClick={()=> setIntroExpanded(false)} className="formButton mx-auto"><p>Hide Introduction</p></ButtonWithSfx>
 					</div>
 					:
-					<button type="button" onClick={()=> setIntroExpanded(true)} className="formButton mx-auto">View Introduction</button>
+					<ButtonWithSfx onClick={()=> setIntroExpanded(true)} className="formButton mx-auto"><p>View Introduction</p></ButtonWithSfx>
 				}
 				</div>}
 
@@ -126,7 +127,7 @@ export function MysteryContent({ mysteryId }: { mysteryId: string }) {
 				{mystery.questions.map((question) => <div key={question.text}>
 					<h4 className="text-sm font-bold text-theme-text-accent">{question.text}</h4>
 					<div className="flex gap-2 w-full justify-center"><span className="text-xs text-theme-text-muted">Complexity: {question.complexity}</span>
-						{role === PlayerRole.KEEPER && <button className="rounded-md bg-theme-bg-secondary px-2 text-xs hover:bg-theme-bg-accent text-theme-text-primary flex justify-center items-center leading-none" onClick={() => confirmResolve(question)}>Resolve</button>}</div>
+						{role === PlayerRole.KEEPER && <ButtonWithSfx className="rounded-md bg-theme-bg-secondary px-2 text-xs hover:bg-theme-bg-accent text-theme-text-primary flex justify-center items-center leading-none" onClick={() => confirmResolve(question)}><p>Resolve</p></ButtonWithSfx>}</div>
 					{question.opportunity && <p className="text-xs text-left">Opportunity: <span className="italic">{question.opportunity}</span></p>}
 					</div>)}
 				</div>
@@ -136,14 +137,14 @@ export function MysteryContent({ mysteryId }: { mysteryId: string }) {
 					<div className="flex flex-col gap-1">
 						{mystery.clues.map((clue) => <div key={clue.text} className={`${clue.used ? "text-theme-text-muted" : ""} text-left inline-flex items-baseline gap-2 justify-start pl-2`}>
 							<input type="checkbox" defaultChecked={clue.used} className="mr-2" onChange={() => markClue(clue.text)} />
-							<button type="button" className="rounded-full bg-theme-bg-secondary w-4 h-4 text-xs hover:bg-theme-bg-accent text-theme-text-primary flex justify-center items-center leading-none" onClick={()=>removeClue(clue.text)}>X</button>
+							<ButtonWithSfx className="rounded-full bg-theme-bg-secondary w-4 h-4 text-xs hover:bg-theme-bg-accent text-theme-text-primary flex justify-center items-center leading-none" onClick={()=>removeClue(clue.text)}><p>X</p></ButtonWithSfx>
 							{parseMarkupFromString(clue.text)}</div>)}</div>
 			</div></div>
 
 			<form onSubmit={handleSubmit(addClue)} className="flex gap-2 items-center">
 				<label htmlFor="clue" className="sr-only">Add a clue</label>
 				<input type="text" placeholder="Add clue..." required={true} className="flex-1" {...register("clue")} />
-				<button type="submit" className="formButton">+</button>
+				<SubmitButtonWithSfx className="formButton"><p>+</p></SubmitButtonWithSfx>
 			</form>
 			</div>
 
@@ -190,9 +191,9 @@ function AddMysteryButton() {
 	return (
 		<Dialog.Root open={open} onOpenChange={setOpen}>
 			<Dialog.Trigger asChild>
-				<button className="formButton my-4">
-					Add Mystery
-				</button>
+				<ButtonWithSfx className="formButton my-4">
+					<p>Add Mystery</p>
+				</ButtonWithSfx>
 			</Dialog.Trigger>
 			<Dialog.Portal>
 				<Dialog.Overlay className="DialogOverlay" />
@@ -286,7 +287,7 @@ function MysteryForm({ mystery, closeModal }: {mystery?:Mystery, closeModal: () 
 
 						{watch("questions")?.map((_, index) => (
 							<div key={`question-${index}`} className="grid grid-cols-[4fr_1fr] gap-2">
-								<label htmlFor={`questions.${index}.text`} className="flex flex-col"><span>Question: 								<button type="button" onClick={() => removeQuestion(index)} className="px-1 text-xs text-theme-text-muted bg-theme-bg-primary rounded-lg hover:bg-theme-bg-secondary border border-theme-border hover:text-theme-text-accent mx-6 my-1">Remove</button></span>
+								<label htmlFor={`questions.${index}.text`} className="flex flex-col"><span>Question: 								<ButtonWithSfx onClick={() => removeQuestion(index)} className="px-1 text-xs text-theme-text-muted bg-theme-bg-primary rounded-lg hover:bg-theme-bg-secondary border border-theme-border hover:text-theme-text-accent mx-6 my-1"><p>Remove</p></ButtonWithSfx></span>
 								<input type="text" {...register(`questions.${index}.text`)} /></label>
 								<label htmlFor={`questions.${index}.complexity`}>Complexity:
 								<input type="number" min={1} max={16} {...register(`questions.${index}.complexity`)} /></label>
@@ -294,7 +295,7 @@ function MysteryForm({ mystery, closeModal }: {mystery?:Mystery, closeModal: () 
 								<input type="textarea" className="grow" {...register(`questions.${index}.opportunity`)} /></label>
 							</div>
 						))}
-						<button type="button" className="formButton" onClick={addQuestion}>Add Another Question</button>
+						<ButtonWithSfx className="formButton" onClick={addQuestion}><p>Add Another Question</p></ButtonWithSfx>
 						<Divider/>
 						<label htmlFor="customKey">Custom Key: <span className="text-xs text-theme-text-muted mx-1 italic">(Optional)</span></label>
 
@@ -302,10 +303,10 @@ function MysteryForm({ mystery, closeModal }: {mystery?:Mystery, closeModal: () 
 						<input type="textarea" placeholder="Key Prompt..." {...register("customKey.text")} />
 						<Divider/>
 
-						<div className="flex gap-2 justify-between"><button type="submit" className="formButton grow">
-							{mystery ? "Save Changes" : "Add Mystery"}
-				</button>
-				{mystery && mystery.id !== "tv-odyssey-mystery" && <button type="button" className="formButton grow" onClick={removeMystery}>Remove Mystery</button>}
+						<div className="flex gap-2 justify-between"><SubmitButtonWithSfx  className="formButton grow">
+							<p>{mystery ? "Save Changes" : "Add Mystery"}</p>
+				</SubmitButtonWithSfx>
+				{mystery && mystery.id !== "tv-odyssey-mystery" && <ButtonWithSfx className="formButton grow" onClick={removeMystery}><p>Remove Mystery</p></ButtonWithSfx>}
 				</div>
 					</form>
 				</Dialog.Content>

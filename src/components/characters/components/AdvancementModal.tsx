@@ -5,6 +5,7 @@ import { useState } from "react";
 import { NewMoveOnAdvance } from "./MoveSelector";
 import { useForm } from "react-hook-form";
 import type { Moves, Abilities, Advancements } from "../types";
+import { ButtonWithSfx, SubmitButtonWithSfx } from "../../shared/PrimitiveInputsWithSfx";
 
 export function AdvancementModal() {
     const [isOpen, setIsOpen] = useState(false);
@@ -53,11 +54,11 @@ function AdvanceForm({ close }: { close: () => void }) {
     })
 
     return <div>
-        {step !== "pick" && <button className="formButton" onClick={()=> setStep("pick")}>Back</button>}
+        {step !== "pick" && <ButtonWithSfx className="formButton" onClick={()=> setStep("pick")}><p>Back</p></ButtonWithSfx>}
         {step === "pick" && 
             <div className="flex flex-col gap-2">
             {advancementArray.map(({ key, label, alreadyTaken }) => 
-                <button key={`advButon-${key}`} type="button" disabled={alreadyTaken===true} onClick={() => setStep(key)} className={`formButton ${alreadyTaken===true ? "strikethrough" : ""}`}>{label}</button>
+                <ButtonWithSfx key={`advButon-${key}`} disabled={alreadyTaken===true} onClick={() => setStep(key)} className={`formButton ${alreadyTaken===true ? "strikethrough" : ""}`}><>{label}</></ButtonWithSfx>
                 )}
             </div>
         }
@@ -102,7 +103,7 @@ function WriteCustomMove({ onConfirm }: { onConfirm: () => void }) {
             <label htmlFor="description" className="text-xs text-theme-text-muted/80 text-left italic">Move Text</label>
             <textarea {...register("description")} className="w-full" />
         </div>
-        <button type="submit" className="formButton">Confirm</button>
+        <SubmitButtonWithSfx className="formButton"><p>Confirm</p></SubmitButtonWithSfx>
     </form>
 }
 
@@ -174,7 +175,7 @@ function AbilityAdjust({ onConfirm }: { onConfirm: () => void }) {
         </div>
         </div>
 
-        <button type="submit" className="formButton">Confirm</button>
+        <SubmitButtonWithSfx className="formButton"><p>Confirm</p></SubmitButtonWithSfx>
     </form>
 }
 
@@ -212,7 +213,7 @@ function UnmarkItems({ onConfirm }: { onConfirm: () => void }) {
 
         This will unmark {numberMarked} items.
 
-        <button type="button" className="formButton" onClick={handleConfirm}>Confirm</button>
+        <ButtonWithSfx className="formButton" onClick={handleConfirm}><p>Confirm</p></ButtonWithSfx>
     </div>
 
 }

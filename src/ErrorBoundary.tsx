@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo } from "react";
+import { ButtonWithSfx } from "./components/shared/PrimitiveInputsWithSfx";
 
 interface Props {
 	children: React.ReactNode;
@@ -32,13 +33,12 @@ class ErrorBoundary extends Component<Props, State> {
 						Try reloading your page. If the error persists, contact us on
 						Discord.
 					</p>
-					<button
-						type="button"
+					<ButtonWithSfx
 						onClick={() => window.location.reload()}
 						className="bg-theme-bg-accent border-2 border-theme-border-accent hover:bg-theme-bg-accent transition-colors flex justify-center items-center rounded-lg p-2 gap-2"
 					>
-						Reload
-					</button>
+						<p>Reload</p>
+					</ButtonWithSfx>
 				</div>
 			);
 		}

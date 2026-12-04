@@ -15,6 +15,7 @@ import { getAllUnusedIcons } from "../utils";
 import type { Character} from "../types";
 import { EditMovesSection } from "./MoveSelector";
 import toast from "react-hot-toast";
+import { ButtonWithSfx, SubmitButtonWithSfx } from "../../shared/PrimitiveInputsWithSfx";
 
 type Img = {type: "custom", url: string} | {type: "default", icon: string}
 type CharacterCreateInputs = {
@@ -37,7 +38,7 @@ export function EditCharacterModal({character}:{character:Character}) {
 	return (
 		<Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
             			<Dialog.Trigger asChild>
-				<button type="button" className="formButton">Edit Latchkey</button>
+				<ButtonWithSfx className="formButton"><p>Edit Latchkey</p></ButtonWithSfx>
 			</Dialog.Trigger>
                     <Dialog.Portal>
                     <Dialog.Overlay className="DialogOverlay" />
@@ -170,7 +171,7 @@ function EditForm({ character, close }: { character: Character, close:()=>void }
                 </div>
         </div>
         <EditMovesSection myMoves={character.moves}/>
-            <button type="submit" className="formButton mx-auto my-6">Save Changes</button>
+            <SubmitButtonWithSfx className="formButton mx-auto my-6"><p>Save Changes</p></SubmitButtonWithSfx>
         </div>
 </form>
 
