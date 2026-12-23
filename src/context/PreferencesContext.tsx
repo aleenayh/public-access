@@ -53,7 +53,7 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 		savedPreferences.prefersImmediateDice,
 	);
 	const [theme, setTheme] = useState<ThemeOptions>(
-		savedPreferences.theme ?? "analog",
+		savedPreferences.theme,
 	);
 	const [soundsOn, setSoundsOn] = useState<boolean>(savedPreferences.soundsOn)
 
@@ -90,10 +90,11 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 		);
 	};
 	const saveSoundPreferences = (soundOn: boolean) => {
+		console.log(`input is: ${soundOn}`)
 		setSoundsOn(soundOn);
 		localStorage.setItem(
 			"public-access-user-preferences",
-			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice, soundsOn }),
+			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice, soundOn }),
 		);
 	}
 
