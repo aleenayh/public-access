@@ -1,5 +1,6 @@
 import { useGame } from "../../../context/GameContext";
 import { parseMarkupFromString } from "../../../utils/parseMarkupFromString";
+import { CheckboxWithSfx } from "../../shared/PrimitiveInputsWithSfx";
 import type { Character } from "../types";
 
 export function Keys({character}: {character: Character}) {
@@ -38,7 +39,7 @@ export function Keys({character}: {character: Character}) {
             const isMarked = character.keysOfTheChild[index];
             return (
                 <div key={`key-child-${index}`} className="flex gap-1 text-xs text-left items-baseline my-1">
-                    <input type="checkbox" className="relative top-1" checked={isMarked} onChange={() => {
+                    <CheckboxWithSfx className="relative top-1" defaultChecked={isMarked} onChange={() => {
                         markKey("child", index, !isMarked);
                     }} disabled={!editable}/>
                     <p className={`${isMarked ? "text-theme-text-muted/70" : ""}`}>{parseMarkupFromString(text)}</p>
@@ -52,7 +53,7 @@ export function Keys({character}: {character: Character}) {
             const isMarked = character.keysOfDesolation[index];
             return (
                     <div key={`keyDesolation-${index}`} className="flex gap-1 text-xs text-left items-baseline my-1">
-                    <input type="checkbox" className="relative top-1" checked={isMarked} onChange={() => {
+                    <CheckboxWithSfx className="relative top-1" defaultChecked={isMarked} onChange={() => {
                         markKey("desolation", index, !isMarked);
                     }} disabled={!editable}/>
                     <p>{parseMarkupFromString(text)}</p>

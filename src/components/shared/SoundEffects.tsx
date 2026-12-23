@@ -2,7 +2,7 @@ import type {RefObject} from "react"
 import { usePreferences, type ThemeOptions } from "../../context/PreferencesContext"
 import {useButtonSounds, type SoundName, type WireUpOptions} from "button-sounds/react"
 
-export function useButtonSfx(ref: RefObject<HTMLButtonElement | null>) {
+export function useButtonSfx(ref: RefObject<HTMLButtonElement | HTMLInputElement | null>) {
     const { soundsOn, theme } = usePreferences();
     const { sfx, options } = returnButtonSfxForTheme({ theme });
 

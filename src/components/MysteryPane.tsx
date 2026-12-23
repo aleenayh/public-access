@@ -8,7 +8,7 @@ import { toast } from "react-hot-toast";
 import { Divider } from "./shared/Divider";
 import { useEffect, useState } from "react";
 import { Pencil } from "./svgs/Pencil";
-import { ButtonWithSfx, SubmitButtonWithSfx } from "./shared/PrimitiveInputsWithSfx";
+import { ButtonWithSfx, CheckboxWithSfx, SubmitButtonWithSfx } from "./shared/PrimitiveInputsWithSfx";
 
 export function MysteryPane() {
 	const { gameState, user:{role} } = useGame();
@@ -135,8 +135,8 @@ export function MysteryContent({ mysteryId }: { mysteryId: string }) {
 				<div className="border border-theme-border flex-1"><h4>Clues</h4>
 				<div className="text-xs flex justify-center items-center text-theme-text-muted">earned: {mystery.clues.length} <Diamond/> used: {mystery.clues.filter((c) => c.used).length} <Diamond/> available: {mystery.clues.filter((c) => !c.used).length}</div>
 					<div className="flex flex-col gap-1">
-						{mystery.clues.map((clue) => <div key={clue.text} className={`${clue.used ? "text-theme-text-muted" : ""} text-left inline-flex items-baseline gap-2 justify-start pl-2`}>
-							<input type="checkbox" defaultChecked={clue.used} className="mr-2" onChange={() => markClue(clue.text)} />
+							{mystery.clues.map((clue) => <div key={clue.text} className={`${clue.used ? "text-theme-text-muted" : ""} text-left inline-flex items-baseline gap-2 justify-start pl-2`}>
+							<CheckboxWithSfx defaultChecked={clue.used} className="mr-2" onChange={() => markClue(clue.text)} />
 							<ButtonWithSfx className="rounded-full bg-theme-bg-secondary w-4 h-4 text-xs hover:bg-theme-bg-accent text-theme-text-primary flex justify-center items-center leading-none" onClick={()=>removeClue(clue.text)}><p>X</p></ButtonWithSfx>
 							{parseMarkupFromString(clue.text)}</div>)}</div>
 			</div></div>
@@ -151,7 +151,7 @@ export function MysteryContent({ mysteryId }: { mysteryId: string }) {
 
 			{mystery.customKey && <div className="border border-theme-border p-2">
 				<h4 className="text-md font-bold text-theme-text-accent">{mystery.customKey.title}</h4>
-				<p className="text-left"><input type="checkbox" defaultChecked={mystery.customKey.checked} className="mr-2" onChange={turnKey} />
+				<p className="text-left"><CheckboxWithSfx defaultChecked={mystery.customKey.checked} className="mr-2" onChange={turnKey} />
 				{parseMarkupFromString(mystery.customKey.text)}
 				</p>
 				</div>

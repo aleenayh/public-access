@@ -19,6 +19,11 @@ export function SubmitButtonWithSfx({ className, children }: { className: string
     </button>
 }
 
-export function CheckboxWithSfx() {
+
+export function CheckboxWithSfx({ className, onChange, defaultChecked = false, disabled= false}: { className: string, onChange: (a:unknown|undefined) => void;  defaultChecked?: boolean, disabled?:boolean}) {
+    const checkboxRef = useRef<HTMLInputElement>(null);
+    useButtonSfx(checkboxRef);
+
+    return <input type="checkbox" ref={checkboxRef} className={className} onChange={onChange} defaultChecked={defaultChecked} disabled={disabled} />
 
 }
