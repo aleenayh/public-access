@@ -1,6 +1,7 @@
 import { toast } from "react-hot-toast";
 import { useGame } from "../../context/GameContext";
 import { useState } from "react";
+import { ButtonWithSfx } from "../shared/PrimitiveInputsWithSfx";
 
 export function NotesSheet() {
     const { gameHash } = useGame();
@@ -35,11 +36,11 @@ export function NotesSheet() {
                     defaultValue={notes}
                 onBlur={(e) => saveOnBlur(e)}
                 />
-                <button type="button" className="formButton"
+                <ButtonWithSfx className="formButton"
                     onClick={saveLocal}
                 >
-                    {buttonText}
-                </button>
+                    <p>{buttonText}</p>
+                </ButtonWithSfx>
                 <p className="text-sm md:text-md w-full md:w-1/2 mx-auto italic text-theme-text-muted">
                     Notes are saved locally. They will not persist if you change
                     devices and can be lost if you clear cache.

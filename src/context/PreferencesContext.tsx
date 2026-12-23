@@ -6,7 +6,7 @@ import React, {
 } from "react";
 import z from "zod";
 
-type ThemeOptions = "eighties" | "light" | "analog" | "forum" | "dark";
+export type ThemeOptions = "eighties" | "light" | "analog" | "forum" | "dark";
 interface PreferencesContextValue {
 	prefersReducedMotion: boolean;
 	prefersImmediateDice: boolean;
@@ -14,6 +14,8 @@ interface PreferencesContextValue {
 	saveMotionPreference: (prefersReducedMotion: boolean) => void;
 	saveTheme: (theme: ThemeOptions) => void;
 	saveImmediateDicePreference: (prefersImmediateDice: boolean) => void;
+	soundsOn: boolean;
+	saveSoundPreferences: (soundOn: boolean) => void;
 }
 
 // Create context
@@ -27,14 +29,10 @@ interface PreferencesProviderProps {
 
 const savedPreferenceSchema = z
 	.object({
-		prefersReducedMotion: z.boolean(),
-		prefersImmediateDice: z.boolean(),
-		theme: z.enum(["eighties", "light", "analog", "forum", "dark"]),
-	})
-	.catch({
-		prefersReducedMotion: false,
-		prefersImmediateDice: false,
-		theme: "analog",
+		prefersReducedMotion: z.boolean().catch(false),
+		prefersImmediateDice: z.boolean().catch(false),
+		theme: z.enum(["eighties", "light", "analog", "forum", "dark"]).catch("analog"),
+		soundsOn: z.boolean().catch(true)
 	});
 
 
@@ -55,8 +53,9 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 		savedPreferences.prefersImmediateDice,
 	);
 	const [theme, setTheme] = useState<ThemeOptions>(
-		savedPreferences.theme ?? "analog",
+		savedPreferences.theme,
 	);
+	const [soundsOn, setSoundsOn] = useState<boolean>(savedPreferences.soundsOn)
 
 	document.documentElement.setAttribute("data-theme", theme);
 	if (prefersReducedMotion) {
@@ -72,22 +71,14 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 		}
 		localStorage.setItem(
 			"public-access-user-preferences",
-			JSON.stringify({
-				prefersReducedMotion,
-				prefersImmediateDice,
-				theme
-			}),
+			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice, soundsOn }),
 		);
 	};
 	const saveImmediateDicePreference = (prefersImmediateDice: boolean) => {
 		setPrefersImmediateDice(prefersImmediateDice);
 		localStorage.setItem(
 			"public-access-user-preferences",
-			JSON.stringify({
-				prefersReducedMotion,
-				prefersImmediateDice,
-				theme
-			}),
+			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice, soundsOn }),
 		);
 	};
 	const saveTheme = (theme: ThemeOptions) => {
@@ -95,9 +86,17 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 		document.documentElement.setAttribute("data-theme", theme);
 		localStorage.setItem(
 			"public-access-user-preferences",
-			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice }),
+			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice, soundsOn }),
 		);
 	};
+	const saveSoundPreferences = (soundsOn: boolean) => {
+		setSoundsOn(soundsOn);
+		localStorage.setItem(
+			"public-access-user-preferences",
+			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice, soundsOn }),
+		);
+	}
+
 	// Context value
 	const value: PreferencesContextValue = {
 		prefersReducedMotion,
@@ -106,6 +105,8 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 		saveImmediateDicePreference,
 		theme,
 		saveTheme,
+		soundsOn, 
+		saveSoundPreferences
 	};
 
 	return (

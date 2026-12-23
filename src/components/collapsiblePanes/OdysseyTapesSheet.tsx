@@ -10,6 +10,7 @@ import { usePreferences } from "../../context/PreferencesContext";
 import { AnimatePresence, motion } from "framer-motion";
 import { VHS } from "../svgs/VHS";
 import { Pencil } from "../svgs/Pencil";
+import { ButtonWithSfx } from "../shared/PrimitiveInputsWithSfx";
 
 export function OdysseyTapesSheet() {
 	const { gameState: { odysseyTapes } } = useGame()
@@ -49,10 +50,10 @@ function OdysseyTape({ tape }: { tape: OdysseyTape }) {
 
 	return <div className={`min-h-0 flex flex-col border border-theme-border-accent w-full text-left p-2 relative ${expanded ? "scale-y-100" : "scale-y-auto overflow-visible"}`}>
 		<div className="flex w-full">
-		<button type="button" onClick={(() => setExpanded(!expanded))} className="flex-1 text-left inline-flex gap-2 group">
-			{tape.watched ? <div className="text-theme-text-muted -rotate-30 opacity-50"><VHS /></div> :<div className={`-rotate-20  transition-all text-theme-text-accent group-hover:text-theme-accent-primary ${prefersReducedMotion ? "duration-0" : "duration-750 group-hover:-rotate-50 group-hover:scale-125"}`}><VHS /></div>}
-			<h4 className={tape.watched ? "text-theme-text-muted italic line-through" : "text-theme-text-accent"}>{tape.title}</h4>
-			</button>
+		<ButtonWithSfx onClick={(() => setExpanded(!expanded))} className="flex-1 text-left inline-flex gap-2 group">
+			<>{tape.watched ? <div className="text-theme-text-muted -rotate-30 opacity-50"><VHS /></div> :<div className={`-rotate-20  transition-all text-theme-text-accent group-hover:text-theme-accent-primary ${prefersReducedMotion ? "duration-0" : "duration-750 group-hover:-rotate-50 group-hover:scale-125"}`}><VHS /></div>}
+			<h4 className={tape.watched ? "text-theme-text-muted italic line-through" : "text-theme-text-accent"}>{tape.title}</h4></>
+			</ButtonWithSfx>
 			{role === PlayerRole.KEEPER && <AddOdysseyTapeForm title={tape.title} />}
 			</div>
 		<AnimatePresence
@@ -70,8 +71,8 @@ function OdysseyTape({ tape }: { tape: OdysseyTape }) {
 						{prompt}
 					</li>)}
 				</ol>
-				<div className="flex gap-2"><button type="button" className="formButton" onClick={markWatched}>{tape.watched ? "Mark Unwatched" : "Mark Watched"}</button>
-					{role === PlayerRole.KEEPER && <button type="button" className="formButton" onClick={removeTape}>Remove Tape</button>}</div>
+				<div className="flex gap-2"><ButtonWithSfx className="formButton" onClick={markWatched}><p>{tape.watched ? "Mark Unwatched" : "Mark Watched"}</p></ButtonWithSfx>
+					{role === PlayerRole.KEEPER && <ButtonWithSfx className="formButton" onClick={removeTape}><p>Remove Tape</p></ButtonWithSfx>}</div>
 			</motion.div>}
 		</AnimatePresence>
 	</div>
@@ -119,6 +120,7 @@ function AddOdysseyTapeForm({title}:{title?:string}) {
 	}
 
 	const addPrompt = () => {
+		// eslint-disable-next-line react-hooks/incompatible-library
 		setValue("prompts", [...watch("prompts"), ""])
 	}
 	const removePrompt = (index:number) => {
@@ -127,7 +129,7 @@ function AddOdysseyTapeForm({title}:{title?:string}) {
 	return (
 	<Dialog.Root open={open} onOpenChange={setOpen}>
 		<Dialog.Trigger asChild>
-				{title ? <div className="flex w-8 justify-end items-center cursor-pointer"><Pencil height={18} /></div> : <button className="formButton">Add Odyssey Tape</button>}
+				{title ? <div className="flex w-8 justify-end items-center cursor-pointer"><Pencil height={18} /></div> : <ButtonWithSfx className="formButton"><p>Add Odyssey Tape</p></ButtonWithSfx>}
 		</Dialog.Trigger>
 		<Dialog.Portal>
 			<Dialog.Overlay className="DialogOverlay"/>
@@ -145,12 +147,12 @@ function AddOdysseyTapeForm({title}:{title?:string}) {
 					{watch("prompts").map((_, i) => 
 						<label htmlFor={`prompt-${i}`} key={`prompt-${i}`} className="w-full flex gap-4 flex-col md:flex-row"> Prompt {i+1}: 
 						<textarea className="grow min-h-8" {...register(`prompts.${i}`)}/>
-						<button type="button" onClick={() => removePrompt(i)} className="h-fit px-1 text-xs text-theme-text-muted bg-theme-bg-primary rounded-lg hover:bg-theme-bg-secondary border border-theme-border hover:text-theme-text-accent mx-6 my-1">Remove</button>
+						<ButtonWithSfx onClick={() => removePrompt(i)} className="h-fit px-1 text-xs text-theme-text-muted bg-theme-bg-primary rounded-lg hover:bg-theme-bg-secondary border border-theme-border hover:text-theme-text-accent mx-6 my-1"><p>Remove</p></ButtonWithSfx>
 						</label>
 				)}
-				<button type="button" onClick={addPrompt} className="formButton">Add a prompt</button>
+				<ButtonWithSfx onClick={addPrompt} className="formButton"><p>Add a prompt</p></ButtonWithSfx>
 				<Divider/>
-				<button type="submit" className="formButton">Save Odyssey Tape</button>
+				<ButtonWithSfx className="formButton"><p>Save Odyssey Tape</p></ButtonWithSfx>
 
 
 				</form>

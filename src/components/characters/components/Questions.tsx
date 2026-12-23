@@ -1,4 +1,5 @@
 import { useGame } from "../../../context/GameContext";
+import { CheckboxWithSfx } from "../../shared/PrimitiveInputsWithSfx";
 import type { Character } from "../types";
 import { AdvancementModal } from "./AdvancementModal";
 
@@ -33,7 +34,7 @@ export function Questions({character}: {character: Character}) {
                 const showLockedMsg = index === 1 && !character.keysOfDesolation[0];
                 return (
                 <div key={`question-${index}`} className="flex gap-1 text-xs text-left items-baseline">
-                    <input type="checkbox" className="relative top-[0.5px]"checked={checked} onChange={() => handleSave(index)} disabled={!editable || index === 0 || index === 1}/>
+                    <CheckboxWithSfx className="relative top-[0.5px]" defaultChecked={checked} onChange={() => handleSave(index)} disabled={!editable || index === 0 || index === 1}/>
                     <p>{question} {showLockedMsg && <span className="text-xs text-theme-text-muted/80 text-left italic">(Locked until you mark The Sandstone Arch)</span>}</p>
                 </div>
             )})}
@@ -47,8 +48,8 @@ function XP({character}: {character: Character}) {
     const {gameState, updateGameState, user: {id}} = useGame();
     const editable = gameState.players.find((player) => player.character?.name === character.name)?.id === id;
 
-    const handleSave = (index: number, value: boolean) => {
-        const xp = character.xp.map((xp, i) => i === index ? value : xp);
+    const handleSave = (index: number) => {
+        const xp = character.xp.map((xp, i) => i === index ? !xp : xp);
         updateGameState({
             ...gameState,
             players: gameState.players.map((player) => player.character && player.id === id ? { ...player, character: { ...player.character, xp } } : player),
@@ -63,7 +64,7 @@ function XP({character}: {character: Character}) {
             {Array.from({length:6}).map((_, index) => {
                 return (
                     <div key={`xp-${index}`} className="flex gap-1 text-xs text-left items-baseline">
-                        <input type="checkbox" className="relative top-1" checked={character.xp[index]} onChange={(e) => handleSave(index, e.target.checked)} disabled={!editable}/>
+                        <CheckboxWithSfx className="relative top-1" defaultChecked={character.xp[index]} onChange={() => handleSave(index)} disabled={!editable}/>
                     </div>
                 )
             })}

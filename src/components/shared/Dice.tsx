@@ -6,6 +6,7 @@ import { usePreferences } from "../../context/PreferencesContext";
 import { Dice } from "../svgs/Dice";
 import type { AbilityKey } from "../characters/types";
 import { CloseButton } from "./CloseButton";
+import { ButtonWithSfx } from "./PrimitiveInputsWithSfx";
 
 export function DiceIndicator({ characterId }: { characterId: string }) {
 	const {
@@ -50,9 +51,9 @@ export function DiceIndicator({ characterId }: { characterId: string }) {
 		<Tooltip.Root open={isOpen} onOpenChange={setIsOpen}>
 			<div className="absolute top-1 left-4 text-theme-border-accent w-10 h-10">
 				<Tooltip.Trigger asChild>
-					<button type="button" onClick={openForThreeSeconds}>
+					<ButtonWithSfx onClick={openForThreeSeconds}>
 						<Dice className="w-10 h-10" />
-					</button>
+					</ButtonWithSfx>
 				</Tooltip.Trigger>
 			</div>
 			<Tooltip.Content side={"right"}>

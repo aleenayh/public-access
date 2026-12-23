@@ -21,6 +21,7 @@ import { parseMarkupFromString } from "../../utils/parseMarkupFromString";
 import { getUnusedFallback } from "./utils";
 import { StyledButton } from "../shared/StyledButton";
 import { VisualThumbnailOnly } from "./components/EditModal";
+import { ButtonWithSfx, SubmitButtonWithSfx } from "../shared/PrimitiveInputsWithSfx";
 
 type CharacterCreateInputs = {
   name: string;
@@ -191,20 +192,18 @@ export function CharacterCreateModal({
               {!existsSomeKeeper && (
                 <p>This game also doesn't have a Keeper yet.</p>
               )}
-              <button
-                type="button"
+              <ButtonWithSfx
                 className="formButton"
                 onClick={startCharacterCreationFlow}
               >
-                Create new character
-              </button>
-              <button
-                type="button"
+                <p>Create new character</p>
+              </ButtonWithSfx>
+              <ButtonWithSfx
                 className="formButton"
                 onClick={claimKeeper}
               >
-                Play as Keeper
-              </button>
+                <p>Play as Keeper</p>
+              </ButtonWithSfx>
               <p className="text-xs text-theme-text-muted">
                 Think this is a mistake? If you joined the game previously, make
                 sure you joined with the same player name as before. Your
@@ -335,13 +334,12 @@ export function CharacterCreateModal({
                       />
                     </div>
                   </div>
-                  <button
-                    type="button"
+                  <ButtonWithSfx
                     onClick={createCharacter}
                     className="formButton mx-auto my-6"
                   >
-                    Choose Latchkey Move
-                  </button>
+                    <p>Choose Latchkey Move</p>
+                  </ButtonWithSfx>
                 </div>
               )}
               {step === "moves" && (
@@ -359,16 +357,15 @@ export function CharacterCreateModal({
                     <ReviewCharacter data={getValues()} />
                   </div>
                   <div className="flex w-full justify-evenly">
-                    <button
-                      type="button"
+                    <ButtonWithSfx
                       className="formButton mx-auto my-6"
                       onClick={() => setStep("moves")}
                     >
-                      Back
-                    </button>
-                    <button type="submit" className="formButton mx-auto my-6">
-                      Confirm
-                    </button>
+                      <p>Back</p>
+                    </ButtonWithSfx>
+                    <SubmitButtonWithSfx className="formButton mx-auto my-6">
+                      <p>Confirm</p>
+                    </SubmitButtonWithSfx>
                   </div>
                 </>
               )}
@@ -568,14 +565,13 @@ function BlendedInputWithWordCloud({
                   {label}
                 </h4>
                 {options.map((opt) => (
-                  <button
-                    type="button"
+                  <ButtonWithSfx
                     key={opt}
                     className={`wordCloudButton ${selectedOpt === opt ? "border border-theme-border" : ""}`}
                     onClick={() => handleClickCloud(setIndex, opt)}
                   >
-                    {opt}
-                  </button>
+                    <p>{opt}</p>
+                  </ButtonWithSfx>
                 ))}
               </div>
             );
@@ -630,14 +626,13 @@ function InputWithWordCloud({
       </p>
       <div className="flex flex-wrap gap-1 text-xs">
         {options.map((opt) => (
-          <button
-            type="button"
+          <ButtonWithSfx
             key={opt}
             className={`wordCloudButton ${selectedOptions.includes(opt) ? "border border-theme-border" : ""}`}
             onClick={() => handleClickCloud(opt)}
           >
-            {opt}
-          </button>
+            <p>{opt}</p>
+          </ButtonWithSfx>
         ))}
       </div>
     </div>
@@ -668,13 +663,12 @@ function MovePicker({
             return null;
           }
           return (
-            <button
-              type="button"
+            <ButtonWithSfx
               key={`move-${name}`}
               onClick={() => setSelectedMove(name)}
               className={`border border-theme-border box-border rounded-md p-2 h-fit bg-theme-bg-primary max-h-64 overflow-y-auto ${selectedMove === name ? "border-theme-border-accent border-2 shadow-lg bg-theme-bg-secondary" : ""}`}
             >
-              <h4
+              <><h4
                 className={`text-theme-text-accent ${selectedMove === name ? "brightness-125" : ""}`}
               >
                 {name}
@@ -683,26 +677,24 @@ function MovePicker({
                 {parseMarkupFromString(
                   description.map((d) => d.trim()).join("\n"),
                 )}
-              </p>
-            </button>
+              </p></>
+            </ButtonWithSfx>
           );
         })}
       </div>
       <div className="flex w-full justify-evenly">
-        <button
-          type="button"
+        <ButtonWithSfx
           className="formButton mx-auto my-6"
           onClick={onBack}
         >
-          Back
-        </button>
-        <button
-          type="button"
+          <p>Back</p>
+        </ButtonWithSfx>
+        <ButtonWithSfx
           onClick={() => onContinue(selectedMove)}
           className="formButton mx-auto my-6"
         >
-          Reivew & Confirm
-        </button>
+          <p>Reivew & Confirm</p>
+        </ButtonWithSfx>
       </div>
     </div>
   );

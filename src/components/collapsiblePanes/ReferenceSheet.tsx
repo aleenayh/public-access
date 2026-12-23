@@ -1,16 +1,17 @@
 import { useState } from "react"
+import { ButtonWithSfx } from "../shared/PrimitiveInputsWithSfx"
 
 export function ReferenceSheet() {
     const [view, setView] = useState<"moves" | "phases">("moves")
     return (
         <div className="flex-1 min-h-0 overflow-y-auto overflow-x-clip isolate">
             <div className="w-full flex flex-col md:grid md:grid-cols-2 gap-2 text-xs">
-              <button type="button" className={`gridButton ${view === "moves" ? "active" : ""}`} onClick={() => setView("moves")}>
+              <ButtonWithSfx className={`gridButton ${view === "moves" ? "active" : ""}`} onClick={() => setView("moves")}>
                 <h3 className="text-sm">Moves</h3>
-              </button>
-              <button type="button" className={`gridButton ${view === "phases" ? "active" : ""}`} onClick={() => setView("phases")}>
+              </ButtonWithSfx>
+              <ButtonWithSfx className={`gridButton ${view === "phases" ? "active" : ""}`} onClick={() => setView("phases")}>
                 <h3 className="text-sm">Phases</h3>
-              </button>
+              </ButtonWithSfx>
             </div>
             <div className="flex flex-col justify-stretch items-start text-left">
               {view === "moves" && <MovesSection />}
@@ -25,21 +26,21 @@ function MovesSection() {
     return (
       <div className="mt-2 rounded-md border border-theme-border-accent p-4 w-full">
         <div className="w-full flex flex-col md:grid md:grid-cols-5 gap-2 text-xs">
-          <button type="button" className={`gridButton ${view === "day" ? "active" : ""}`} onClick={() => setView("day")}>
+          <ButtonWithSfx className={`gridButton ${view === "day" ? "active" : ""}`} onClick={() => setView("day")}>
             <span className="text-xs font-bold">The Day Move</span>
-          </button>
-          <button type="button" className={`gridButton ${view === "night" ? "active" : ""}`} onClick={() => setView("night")}>
+          </ButtonWithSfx>
+          <ButtonWithSfx className={`gridButton ${view === "night" ? "active" : ""}`} onClick={() => setView("night")}>
             <span className="text-xs font-bold">The Night Move</span>
-          </button>
-          <button type="button" className={`gridButton ${view === "meddling" ? "active" : ""}`} onClick={() => setView("meddling")}>
+          </ButtonWithSfx>
+          <ButtonWithSfx className={`gridButton ${view === "meddling" ? "active" : ""}`} onClick={() => setView("meddling")}>
             <span className="text-xs font-bold">The Meddling Move</span>
-          </button>
-          <button type="button" className={`gridButton ${view === "nostalgic" ? "active" : ""}`} onClick={() => setView("nostalgic")}>
+          </ButtonWithSfx>
+          <ButtonWithSfx className={`gridButton ${view === "nostalgic" ? "active" : ""}`} onClick={() => setView("nostalgic")}>
             <span className="text-xs font-bold">The Nostalgic Move</span>
-          </button>
-          <button type="button" className={`gridButton ${view === "answer-question" ? "active" : ""}`} onClick={() => setView("answer-question")}>
+          </ButtonWithSfx>
+          <ButtonWithSfx className={`gridButton ${view === "answer-question" ? "active" : ""}`} onClick={() => setView("answer-question")}>
             <span className="text-xs font-bold">Answer A Question</span>
-          </button>
+          </ButtonWithSfx>
         </div>
   
         <div className="text-left pt-4">
@@ -154,18 +155,18 @@ function PhaseSection() {
     return (
       <div className="mt-2 rounded-md border border-theme-border-accent p-4 w-full overflow-auto">
         <div className="w-full flex flex-col md:grid md:grid-cols-4 gap-2 text-xs">
-          <button type="button" className={`gridButton ${view === "dawn" ? "active" : ""}`} onClick={() => setView("dawn")}>
-            Dawn
-          </button>
-          <button type="button" className={`gridButton ${view === "day" ? "active" : ""}`} onClick={() => setView("day")}>
-            Day
-          </button>
-          <button type="button" className={`gridButton ${view === "dusk" ? "active" : ""}`} onClick={() => setView("dusk")}>
-            Dusk
-          </button>
-          <button type="button" className={`gridButton ${view === "night" ? "active" : ""}`} onClick={() => setView("night")}>
-            Night
-          </button>
+          <ButtonWithSfx className={`gridButton ${view === "dawn" ? "active" : ""}`} onClick={() => setView("dawn")}>
+            <p>Dawn</p>
+          </ButtonWithSfx>
+          <ButtonWithSfx className={`gridButton ${view === "day" ? "active" : ""}`} onClick={() => setView("day")}>
+            <p>Day</p>
+          </ButtonWithSfx>
+          <ButtonWithSfx className={`gridButton ${view === "dusk" ? "active" : ""}`} onClick={() => setView("dusk")}>
+            <p>Dusk</p>
+          </ButtonWithSfx>
+          <ButtonWithSfx className={`gridButton ${view === "night" ? "active" : ""}`} onClick={() => setView("night")}>
+            <p>Night</p>
+          </ButtonWithSfx>
         </div>
         <div className="text-left pt-4">
           {view === "day" && (

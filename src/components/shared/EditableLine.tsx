@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { ButtonWithSfx } from "./PrimitiveInputsWithSfx"
 
 export function EditableLine({
   text,
@@ -109,8 +110,7 @@ function PencilIconButton({
 	setIsEditing: (isEditing: boolean) => void;
 }) {
 	return (
-		<button
-			type="button"
+		<ButtonWithSfx
 			onClick={() => setIsEditing(!isEditing)}
 			className="p-1 hover:bg-theme-bg-accent hover:text-theme-text-accent rounded-lg"
 			aria-label={isEditing ? "Done editing" : "Edit value"}
@@ -133,7 +133,7 @@ function PencilIconButton({
 			) : (
 				<PencilIcon/>
 			)}
-		</button>
+		</ButtonWithSfx>
 	);
 }
 

@@ -8,7 +8,7 @@ import { Cog } from "./svgs/Cog"
 import { ReferenceSheet } from "./collapsiblePanes/ReferenceSheet"
 import { NotesSheet } from "./collapsiblePanes/NotesSheet"
 import { SafetySheet } from "./collapsiblePanes/SafetySheet"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { MysteryPane, MysteryContent } from "./MysteryPane"
 import { StyledPane } from "./shared/StyledPane"
 import { SettingsSheet } from "./collapsiblePanes/SettingsSheet"
@@ -16,6 +16,7 @@ import { OdysseyTapesSheet } from "./collapsiblePanes/OdysseyTapesSheet"
 import { CharacterInterior } from "./characters/CharacterPane"
 import { Latchkey } from "./svgs/Keys"
 import { CharacterCreateModal } from "./characters/CharacterCreateModal"
+import { useButtonSfx } from "./shared/SoundEffects"
 
 type ContentItem = {
     title: string
@@ -111,9 +112,13 @@ function ControlPaneTab({
     onClick?: React.MouseEventHandler<HTMLButtonElement>
 }) {
     const Icon = item.icon
+    const ref = useRef<HTMLButtonElement>(null)
+    useButtonSfx(ref)
+
     return (
         <button
             key={item.title}
+            ref={ref}
             type="button"
             className={`navButton group ${active ? "activeNav" : ""}`}
             onClick={onClick}>
