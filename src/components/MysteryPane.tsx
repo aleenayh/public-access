@@ -25,7 +25,7 @@ export function MysteryPane() {
 
 	return (
 		<div className="flex flex-col w-full h-full">
-			{regularMysteries.length > 1 && <div className="flex gap-2 justify-center">{regularMysteries.map((mystery) => <button key={mystery.id} onClick={() => setDisplayedMystery(mystery.id)} className={`formButton max-w-1/3 grow text-xs leading-none text-balance ${displayedMystery === mystery.id && "formButtonActive"}`}>{mystery.name}</button>)}</div>}
+			{regularMysteries.length > 1 && <div className="flex gap-2 justify-center">{regularMysteries.map((mystery) => <ButtonWithSfx key={mystery.id} onClick={() => setDisplayedMystery(mystery.id)} className={`formButton max-w-1/3 grow text-xs leading-none text-balance ${displayedMystery === mystery.id && "formButtonActive"}`}><p>{mystery.name}</p></ButtonWithSfx>)}</div>}
 			{displayedMystery && <MysteryContent mysteryId={displayedMystery} key={displayedMystery} />}
 			{role === PlayerRole.KEEPER && <AddMysteryButton />}
 			</div>
