@@ -3,13 +3,14 @@ import { useGame } from "../../../context/GameContext";
 import type { Advancements, Moves } from "../types";
 import { adjustForMove, moves } from "../characterContent";
 import { parseMarkupFromString } from "../../../utils/parseMarkupFromString";
+import { ButtonWithSfx } from "../../shared/PrimitiveInputsWithSfx";
 
 export function EditMovesSection({ myMoves, onConfirm }: { myMoves: Moves[], onConfirm?:()=>void}) {
     const [isAdding, setIsAdding] = useState(false);
     return <div className="flex flex-col gap-2 w-full">
         <CurrentLatchkeyMoves canRemove myMoves={myMoves} />
 
-        {!isAdding && <button type="button" className="formButton mx-auto my-6" onClick={() => setIsAdding(true)}>Add Move</button>}
+        {!isAdding && <ButtonWithSfx className="formButton mx-auto my-6" onClick={() => setIsAdding(true)}><p>Add Move</p></ButtonWithSfx>}
         
         {isAdding && <AddMove onConfirm={() => {
             setIsAdding(false);
@@ -58,7 +59,7 @@ function CurrentLatchkeyMoves({ canRemove, myMoves }: { canRemove: boolean,myMov
     <div key={`move-${name}`} className={`border border-theme-border box-border rounded-md p-2 h-fit bg-theme-bg-primary max-h-64 overflow-y-auto`}>
         <h4 className={`text-theme-text-accent`}>{name}</h4>
                 <p className="text-xs text-theme-text-secondary text-left">{parseMarkupFromString(description)}</p>
-                {canRemove && <button type="button" onClick={() => removeMove(name)} className="formButton my-2 text-sm">Remove</button>}
+                {canRemove && <ButtonWithSfx onClick={() => removeMove(name)} className="formButton my-2 text-sm"><p>Remove</p></ButtonWithSfx>}
     </div>
 )
 )}
@@ -113,13 +114,13 @@ function AddMove({ onConfirm, advancements, xp }: { onConfirm: () => void, advan
                 return null;
             }
             return (
-                <button type="button" key={`move-${name}`} onClick={() => setSelectedMove(name)} className={`border border-theme-border box-border rounded-md p-2 h-fit bg-theme-bg-primary max-h-64 overflow-y-auto ${selectedMove === name ? "border-theme-border-accent border-2 shadow-lg bg-theme-bg-secondary" : ""}`}>
-                    <h4 className={`text-theme-text-accent ${selectedMove === name ? "brightness-125" : ""}`}>{name}</h4>
-                    <p className="text-xs text-theme-text-secondary text-left">{parseMarkupFromString(description.map((d) => d.trim()).join("\n"))}</p>
-                </button>
+                <ButtonWithSfx key={`move-${name}`} onClick={() => setSelectedMove(name)} className={`border border-theme-border box-border rounded-md p-2 h-fit bg-theme-bg-primary max-h-64 overflow-y-auto ${selectedMove === name ? "border-theme-border-accent border-2 shadow-lg bg-theme-bg-secondary" : ""}`}>
+                    <><h4 className={`text-theme-text-accent ${selectedMove === name ? "brightness-125" : ""}`}>{name}</h4>
+                    <p className="text-xs text-theme-text-secondary text-left">{parseMarkupFromString(description.map((d) => d.trim()).join("\n"))}</p></>
+                </ButtonWithSfx>
             )
         })}
     </div>
-        <button type="button" onClick={addMove} className="formButton mx-auto my-6">Confirm Add</button>
+        <ButtonWithSfx onClick={addMove} className="formButton mx-auto my-6"><p>Confirm Add</p></ButtonWithSfx>
     </>
 }

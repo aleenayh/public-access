@@ -1,7 +1,7 @@
 import { useRef, type ReactElement } from "react";
 import { useButtonSfx } from "./SoundEffects";
 
-export function ButtonWithSfx({ className, onClick, disabled = false, children }: { className: string, onClick?: () => void, disabled?: boolean;  children: ReactElement }) {
+export function ButtonWithSfx({ className, onClick, disabled = false, children }: { className?: string, onClick?: () => void, disabled?: boolean;  children: ReactElement }) {
     const buttonRef = useRef<HTMLButtonElement>(null);
     useButtonSfx(buttonRef);
     

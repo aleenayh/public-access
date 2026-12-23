@@ -8,6 +8,7 @@ import { Dialog } from "radix-ui"
 import { CloseButton } from "../shared/CloseButton";
 import { Divider } from "../shared/Divider";
 import { CharacterCreateModal } from "../characters/CharacterCreateModal";
+import { ButtonWithSfx } from "../shared/PrimitiveInputsWithSfx";
 
 export function SettingsSheet() {
     return (
@@ -53,45 +54,41 @@ export function SettingsSheet() {
 			<div className="flex justify-center items-center gap-2">
 				<p>Currently Playing</p>
 
-                <button
-                    type="button"
+                <ButtonWithSfx
                     className="formButton flex flex-col items-center justify-center"  
 					onClick={copyToClipboard}
 				>
-					<Copy height={24} /> {gameHash}
-				</button>
+					<><Copy height={24} /> {gameHash}</>
+				</ButtonWithSfx>
 
 				<p>as {user.name}.</p>
 			</div>
 
-			<button
-				type="button"
+			<ButtonWithSfx
 				onClick={backToLanding}
 				className="text-theme-text-accent underline hover:text-theme-text-muted transition-colors"
 			>
-				Join a different game
-            </button>
+				<p>Join a different game</p>
+            </ButtonWithSfx>
             
             <p>{roleText}</p>
-            {showCreateModal ? <CharacterCreateModal showTrigger /> : <button
-                type="button"
+            {showCreateModal ? <CharacterCreateModal showTrigger /> : <ButtonWithSfx
                 onClick={() => setShowRoleWarning(true)}
                 className="text-theme-text-accent underline hover:text-theme-text-muted transition-colors"
             >
-                {resetText}
-            </button>}
+                <p>{resetText}</p>
+            </ButtonWithSfx>}
 
 			<p className="text-theme-text-muted text-sm inline text-left">
 				Games are considered active if they have been used during the last 3
 				months. Inactive games are periodically removed. If you want to take a
 				longer break,{" "}
-				<button
-					type="button"
+				<ButtonWithSfx
 					onClick={clickDownload}
 					className="text-theme-text-accent underline hover:text-theme-text-muted transition-colors"
 				>
-					download your game file
-				</button>{" "}
+					<p>download your game file</p>
+				</ButtonWithSfx>{" "}
 				to use when re-starting your game.
             </p>
             <Dialog.Root open={showRoleWarning} onOpenChange={setShowRoleWarning}>
@@ -102,7 +99,7 @@ export function SettingsSheet() {
                         <div className="flex flex-col gap-4 justify-center items-center"><h4>Really reset your role? </h4>
                         {user.role === PlayerRole.KEEPER && <p>You will be prompted to create a Latchkey. As a player, you cannot edit Mysteries or add Odyssey Tapes.</p>}
                         {myCharacter && <p>Your character will be REMOVED and all data will be LOST.</p>}
-                            <button type="button" className="formButton" onClick={confirmReset}>I'm sure</button>
+                            <ButtonWithSfx className="formButton" onClick={confirmReset}><p>I'm sure</p></ButtonWithSfx>
                             </div>
                     </Dialog.Content>
                 </Dialog.Portal>
@@ -184,8 +181,8 @@ function ManagePlayers() {
             <div className="flex flex-col justify-center items-start gap-2 ">
                 {players.filter((player)=> player.id !== id).map((player, i)=> {
                     return (<div key={player.id} className=                    {`px-6 w-full flex text-sm gap-2 justify-evenly items-center ${i % 2 === 0 ? 'bg-theme-bg-secondary' : ''}`}>
-                        <div className="flex flex-1 gap-4 items-center"><p>{player.name}</p> <button type="button" className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent rounded-lg p-1" onClick={()=> triggerModalFor(player.id, 'remove')}>Remove                     {player.name} from game</button></div>
-                        <div className="flex flex-1 gap-4 items-center"><p>{player.character ? `playing as ${player.character.name}` : player.role === PlayerRole.KEEPER ? 'playing as Keeper' : 'with no active character'}</p> {player.character ? <button type="button" className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent rounded-lg p-1" onClick={()=> triggerModalFor(player.id, 'retire')}>Retire character</button> : null}</div>
+                        <div className="flex flex-1 gap-4 items-center"><p>{player.name}</p> <ButtonWithSfx className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent rounded-lg p-1" onClick={()=> triggerModalFor(player.id, 'remove')}><p>Remove                     {player.name} from game</p></ButtonWithSfx></div>
+                        <div className="flex flex-1 gap-4 items-center"><p>{player.character ? `playing as ${player.character.name}` : player.role === PlayerRole.KEEPER ? 'playing as Keeper' : 'with no active character'}</p> {player.character ? <ButtonWithSfx   className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent rounded-lg p-1" onClick={()=> triggerModalFor(player.id, 'retire')}><p>Retire character</p></ButtonWithSfx> : null}</div>
                     </div>)
                 })}
             </div>
@@ -201,7 +198,7 @@ function ManagePlayers() {
                         <Dialog.Description className="DialogDescription">Are you sure you wish to retire this character? This action is PERMANENT.</Dialog.Description>
                         <div className="flex flex-col gap-2 w-full justify-center items-center">
                        <div className="flex justify-center items-center gap-2">                {prettyCharacterName(players, selectedPlayerId)}</div>
-                       <button type="button" className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent rounded-lg p-1" onClick={removeCharacter}>Yes, retire this character</button></div>
+                       <ButtonWithSfx className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent rounded-lg p-1" onClick={removeCharacter}><p>Yes, retire this character</p></ButtonWithSfx></div>
 
                     </Dialog.Content>
                 </Dialog.Portal>
@@ -220,7 +217,7 @@ function ManagePlayers() {
                         <p className="text-small text-left text-theme-text-muted">This action does not prevent the player from rejoining the game if they return. They will be prompted to join the game and create a new character.</p>
                        
                        <div className="flex justify-center items-center gap-2">Removing: {players.find((player)=> player.id === selectedPlayerId)?.name}</div>
-                       <button type="button" className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent rounded-lg p-1" onClick={removePlayer}>Yes, remove this player</button></div>
+                       <ButtonWithSfx className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent rounded-lg p-1" onClick={removePlayer}><p>Yes, remove this player</p></ButtonWithSfx></div>
 
                     </Dialog.Content>
                 </Dialog.Portal>
