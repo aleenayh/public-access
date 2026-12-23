@@ -5,10 +5,10 @@ import { adjustForMove, moves } from "../characterContent";
 import { parseMarkupFromString } from "../../../utils/parseMarkupFromString";
 import { ButtonWithSfx } from "../../shared/PrimitiveInputsWithSfx";
 
-export function EditMovesSection({ myMoves, onConfirm }: { myMoves: Moves[], onConfirm?:()=>void}) {
+export function EditMovesSection({ myMoves, onConfirm, characterId }: { myMoves: Moves[], onConfirm?:()=>void, characterId:string}) {
     const [isAdding, setIsAdding] = useState(false);
     return <div className="flex flex-col gap-2 w-full">
-        <CurrentLatchkeyMoves canRemove myMoves={myMoves} />
+        <CurrentLatchkeyMoves canRemove myMoves={myMoves} characterId={characterId} />
 
         {!isAdding && <ButtonWithSfx className="formButton mx-auto my-6" onClick={() => setIsAdding(true)}><p>Add Move</p></ButtonWithSfx>}
         
@@ -31,15 +31,15 @@ export function NewMoveOnAdvance({ onConfirm }: { onConfirm: () => void }) {
     const xp = [false, false, false, false, false, false]
 
     return <div className="flex flex-col gap-2 w-full">
-        <CurrentLatchkeyMoves canRemove={false} myMoves={myMoves} />
+        <CurrentLatchkeyMoves canRemove={false} myMoves={myMoves} characterId={character.id} />
         <AddMove onConfirm={onConfirm} advancements={advancements} xp={xp} />
 </div>
 }
 
-function CurrentLatchkeyMoves({ canRemove, myMoves }: { canRemove: boolean,myMoves: Moves[]  }) {
+function CurrentLatchkeyMoves({ canRemove, myMoves, characterId }: { canRemove: boolean,myMoves: Moves[], characterId: string,  }) {
     const { gameState, updateGameState, user } = useGame();
     const removeMove = (moveKey: string) => {
-        const existingCharacter = gameState.players.find((player) => player.id === user.id)?.character
+        const existingCharacter = gameState.players.find((player) => player.character && player.character.id === characterId)?.character
         if (!existingCharacter) return;
         const newMoves = existingCharacter.moves.filter((move) => move.name !== moveKey)
         const newCharacter = {

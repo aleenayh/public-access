@@ -170,7 +170,7 @@ function EditForm({ character, close }: { character: Character, close:()=>void }
                     <input type="number" {...register("abilities.sensitivity")} className="w-full md:w-1/2 mx-auto text-center" min={-6} />
                 </div>
         </div>
-        <EditMovesSection myMoves={character.moves}/>
+            <EditMovesSection myMoves={character.moves} characterId={character.id} />
             <SubmitButtonWithSfx className="formButton mx-auto my-6"><p>Save Changes</p></SubmitButtonWithSfx>
         </div>
 </form>
