@@ -89,12 +89,11 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice, soundsOn }),
 		);
 	};
-	const saveSoundPreferences = (soundOn: boolean) => {
-		console.log(`input is: ${soundOn}`)
-		setSoundsOn(soundOn);
+	const saveSoundPreferences = (soundsOn: boolean) => {
+		setSoundsOn(soundsOn);
 		localStorage.setItem(
 			"public-access-user-preferences",
-			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice, soundOn }),
+			JSON.stringify({ theme, prefersReducedMotion, prefersImmediateDice, soundsOn }),
 		);
 	}
 
