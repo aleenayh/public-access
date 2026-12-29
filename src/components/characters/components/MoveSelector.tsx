@@ -15,7 +15,7 @@ export function EditMovesSection({ myMoves, onConfirm, characterId }: { myMoves:
         {isAdding && <AddMove onConfirm={() => {
             setIsAdding(false);
             onConfirm?.();
-        }}/>}
+        }} characterId={characterId} />} 
     </div>
 }
 
@@ -32,7 +32,7 @@ export function NewMoveOnAdvance({ onConfirm }: { onConfirm: () => void }) {
 
     return <div className="flex flex-col gap-2 w-full">
         <CurrentLatchkeyMoves canRemove={false} myMoves={myMoves} characterId={character.id} />
-        <AddMove onConfirm={onConfirm} advancements={advancements} xp={xp} />
+        <AddMove onConfirm={onConfirm} advancements={advancements} xp={xp} characterId={character.id} />
 </div>
 }
 
@@ -67,13 +67,13 @@ function CurrentLatchkeyMoves({ canRemove, myMoves, characterId }: { canRemove: 
     </>
 }
 
-function AddMove({ onConfirm, advancements, xp }: { onConfirm: () => void, advancements?: Advancements, xp?: Array<boolean> }) {
+function AddMove({ onConfirm, advancements, xp, characterId }: { onConfirm: () => void, advancements?: Advancements, xp?: Array<boolean>, characterId:string }) {
     const { gameState, updateGameState, user } = useGame();
     const movesInPlay = gameState.players.flatMap((player) => player.character?.moves || []).map((move) => move.name);
     const [selectedMove, setSelectedMove] = useState<string>("");
 
     const addMove = () => {
-        const existingCharacter = gameState.players.find((player) => player.id === user.id)?.character
+        const existingCharacter = gameState.players.find((player) => player.character?.id === characterId)?.character
         if (!existingCharacter) return;
         const move = { name: selectedMove, description: moves[selectedMove].join("\n") }
         if (!move) return;
