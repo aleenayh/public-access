@@ -68,13 +68,15 @@ function CurrentLatchkeyMoves({ canRemove, myMoves, characterId }: { canRemove: 
 }
 
 function AddMove({ onConfirm, advancements, xp, characterId }: { onConfirm: () => void, advancements?: Advancements, xp?: Array<boolean>, characterId:string }) {
-    const { gameState, updateGameState, user } = useGame();
+    const { gameState, updateGameState } = useGame();
     const movesInPlay = gameState.players.flatMap((player) => player.character?.moves || []).map((move) => move.name);
     const [selectedMove, setSelectedMove] = useState<string>("");
 
     const addMove = () => {
-        const existingCharacter = gameState.players.find((player) => player.character?.id === characterId)?.character
-        if (!existingCharacter) return;
+        const player = gameState.players.find((player) => player.character?.id === characterId)
+        const existingCharacter = player?.character
+        const playerId = player?.id
+        if (!existingCharacter || !playerId) return;
         const move = { name: selectedMove, description: moves[selectedMove].join("\n") }
         if (!move) return;
         const newMoves = [...existingCharacter.moves, move];
@@ -101,7 +103,7 @@ function AddMove({ onConfirm, advancements, xp, characterId }: { onConfirm: () =
             }
             updateGameState({
                 ...gameState,
-                players: gameState.players.map((player) => player.id === user.id ? { ...player, character: newCharacter } : player),
+                players: gameState.players.map((player) => player.id === playerId ? { ...player, character: newCharacter } : player),
             });
         onConfirm();
     }
